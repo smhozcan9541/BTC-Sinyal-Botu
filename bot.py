@@ -4,10 +4,7 @@ import numpy as np
 
 STRATEGY_NAME = "BTC APEX QUANT V7 (5m)"
 TELEGRAM_TOKEN = "9174938372:AAHewI4vMp2oJ3uaG1ts6kPrQF9XvPVd_1w"
-
 CHAT_ID = "1171760348"
-
-
 
 def send_telegram(msg):
     tg_host = "api.telegram." + "org"
@@ -15,8 +12,7 @@ def send_telegram(msg):
     requests.post(url, data={"chat_id": CHAT_ID, "text": msg}, timeout=10)
 
 def get_binance_data():
-        bn_host = "data-api.binance." + "vision"
-    
+    bn_host = "data-api.binance." + "vision"
     url = f"https://{bn_host}/api/v3/klines"
     params = {"symbol": "BTCUSDT", "interval": "5m", "limit": 250}
     data = requests.get(url, params=params, timeout=10).json()
@@ -103,4 +99,4 @@ def check_v7_5m():
 
 if __name__ == "__main__":
     check_v7_5m()
-  
+    
