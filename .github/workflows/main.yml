@@ -12,5 +12,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests pandas numpy
-      - run: python bot.py
-      
+      - name: Run Bot
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python bot.py
+        
