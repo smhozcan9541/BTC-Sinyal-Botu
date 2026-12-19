@@ -80,57 +80,41 @@ def check_v7_5m():
         else:
             st_dir[idx] = st_dir[idx - 1]
 
-    for i in [-2]:
-        c = df["close"].iloc[i]
-        o = df["open"].iloc[i]
-        c_prev = df["close"].iloc[i - 1]
-        e200 = df["ema200"].iloc[i]
-        e21 = df["ema21"].iloc[i]
-        e21_prev = df["ema21"].iloc[i - 1]
-        v = df["volume"].iloc[i]
-        v_avg = df["vol_avg"].iloc[i]
-        r = df["rsi"].iloc[i]
-        a = adx.iloc[i]
-        p_di = plus_di.iloc[i]
-        m_di = minus_di.iloc[i]
+    i = -2
+    c = df["close"].iloc[i]
+    o = df["open"].iloc[i]
+    c_prev = df["close"].iloc[i - 1]
+    e200 = df["ema200"].iloc[i]
+    e21 = df["ema21"].iloc[i]
+    e21_prev = df["ema21"].iloc[i - 1]
+    v = df["volume"].iloc[i]
+    v_avg = df["vol_avg"].iloc[i]
+    r = df["rsi"].iloc[i]
+    a = adx.iloc[i]
+    p_di = plus_di.iloc[i]
+    m_di = minus_di.iloc[i]
 
-        ema_dist = abs(c - e21) / e21 * 100.0
-        vol_ok = v >= v_avg * 0.95
+    send_telegram(f"🧪 TEST: Bot çalışıyor! BTC: {c} | ADX: {round(a,1)} | RSI: {round(r,1)}")
 
-        long_pullback = (c_prev <= e21_prev) and (c > e21) and (c > o)
-        long_switch = (st_dir[i] < 0) and (st_dir[i - 1] > 0)
-        if a >= 21.0 and vol_ok and ema_dist <= 0.85 and c > e200 and st_dir[i] < 0 and p_di > m_di and 51.0 < r < 68.0 and (long_pullback or long_switch):
-            stop = round(c * (1.0 - 0.014), 2)
-            stop_limit = round(stop - 20.0, 2)
-            be = round(c * (1.0 + 0.013), 2)
-            tp = round(c * (1.0 + 0.022), 2)
-            msg_al = (
-                f"🟢 {STRATEGY_NAME} - AL SİNYALİ!\n"
-                f"1) Giriş: {c}\n"
-                f"2) TP Limit (%2.2): {tp}\n"
-                f"3) SL Trigger (%1.4): {stop}\n"
-                f"4) SL Limit (Satış Sınırı): {stop_limit}\n"
-                f"🛡️ Maliyet Kilidi (%1.3): {be}"
-            )
-            send_telegram(msg_al)
+    ema_dist = abs(c - e21) / e21 * 100.0
+    vol_ok = v >= v_avg * 0.80
 
-        short_pullback = (c_prev >= e21_prev) and (c < e21) and (c < o)
-        short_switch = (st_dir[i] > 0) and (st_dir[i - 1] < 0)
-        if a >= 21.0 and vol_ok and ema_dist <= 0.85 and c < e200 and st_dir[i] > 0 and m_di > p_di and 32.0 < r < 49.0 and (short_pullback or short_switch):
-            stop = round(c * (1.0 + 0.014), 2)
-            stop_limit = round(stop + 20.0, 2)
-            be = round(c * (1.0 - 0.013), 2)
-            tp = round(c * (1.0 - 0.022), 2)
-            msg_sat = (
-                f"🔴 {STRATEGY_NAME} - SAT SİNYALİ!\n"
-                f"1) Giriş: {c}\n"
-                f"2) TP Limit (%2.2): {tp}\n"
-                f"3) SL Trigger (%1.4): {stop}\n"
-                f"4) SL Limit (Alış Sınırı): {stop_limit}\n"
-                f"🛡️ Maliyet Kilidi (%1.3): {be}"
-            )
-            send_telegram(msg_sat)
+    long_pullback = (c_prev <= e21_prev) and (c > e21) and (c > o)
+    long_switch = (st_dir[i] < 0) and (st_dir[i - 1] > 0)
+    if a >= 18.0 and vol_ok and ema_dist <= 1.20 and c > e200 and st_dir[i] < 0 and p_di > m_di and 48.0 < r < 72.0 and (long_pullback or long_switch):
+        stop = round(c * (1.0 - 0.014), 2)
+        stop_limit = round(stop - 20.0, 2)
+        be = round(c * (1.0 + 0.013), 2)
+        tp = round(c * (1.0 + 0.022), 2)
+        msg_al = (
+            f"🟢 {STRATEGY_NAME} - AL SİNYALİ!\n"
+            f"1) Giriş: {c}\n"
+            f"2) TP Limit (%2.2): {tp}\n"
+            f"3) SL Trigger (%1.4): {stop}\n"
+            f"4) SL Limit (Satış Sınırı): {stop_limit}\n"
+            f"🛡️ Maliyet Kilidi (%1.3): {be}"
+        )
+        send_telegram(msg_al)
 
 if __name__ == "__main__":
     check_v7_5m()
-    
