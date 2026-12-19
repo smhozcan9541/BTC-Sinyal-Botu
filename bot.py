@@ -101,18 +101,34 @@ def check_v7_5m():
         long_switch = (st_dir[i] < 0) and (st_dir[i - 1] > 0)
         if a >= 21.0 and vol_ok and ema_dist <= 0.85 and c > e200 and st_dir[i] < 0 and p_di > m_di and 51.0 < r < 68.0 and (long_pullback or long_switch):
             stop = round(c * (1.0 - 0.014), 2)
+            stop_limit = round(stop - 20.0, 2)
             be = round(c * (1.0 + 0.013), 2)
             tp = round(c * (1.0 + 0.022), 2)
-            msg_al = f"🟢 {STRATEGY_NAME} - AL SİNYALİ!\nGiriş: {c}$\n🎯 Hedef (%2.2): {tp}$\n🛡️ Maliyet Kilidi (%1.3): {be}$\n🛑 Stop (%1.4): {stop}$"
+            msg_al = (
+                f"🟢 {STRATEGY_NAME} - AL SİNYALİ!\n"
+                f"1) Giriş: {c}\n"
+                f"2) TP Limit (%2.2): {tp}\n"
+                f"3) SL Trigger (%1.4): {stop}\n"
+                f"4) SL Limit (Satış Sınırı): {stop_limit}\n"
+                f"🛡️ Maliyet Kilidi (%1.3): {be}"
+            )
             send_telegram(msg_al)
 
         short_pullback = (c_prev >= e21_prev) and (c < e21) and (c < o)
         short_switch = (st_dir[i] > 0) and (st_dir[i - 1] < 0)
         if a >= 21.0 and vol_ok and ema_dist <= 0.85 and c < e200 and st_dir[i] > 0 and m_di > p_di and 32.0 < r < 49.0 and (short_pullback or short_switch):
             stop = round(c * (1.0 + 0.014), 2)
+            stop_limit = round(stop + 20.0, 2)
             be = round(c * (1.0 - 0.013), 2)
             tp = round(c * (1.0 - 0.022), 2)
-            msg_sat = f"🔴 {STRATEGY_NAME} - SAT SİNYALİ!\nGiriş: {c}$\n🎯 Hedef (%2.2): {tp}$\n🛡️ Maliyet Kilidi (%1.3): {be}$\n🛑 Stop (%1.4): {stop}$"
+            msg_sat = (
+                f"🔴 {STRATEGY_NAME} - SAT SİNYALİ!\n"
+                f"1) Giriş: {c}\n"
+                f"2) TP Limit (%2.2): {tp}\n"
+                f"3) SL Trigger (%1.4): {stop}\n"
+                f"4) SL Limit (Alış Sınırı): {stop_limit}\n"
+                f"🛡️ Maliyet Kilidi (%1.3): {be}"
+            )
             send_telegram(msg_sat)
 
 if __name__ == "__main__":
